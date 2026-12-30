@@ -1404,12 +1404,8 @@ app.get('/research', (req, res) => {
         <div class="main">
           <div class="header"><h1>🔍 Research Results (dari Repliz)</h1></div>
           <div class="content">
-            <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
-              <h2 style="margin: 0;">🔍 Trending dari Repliz</h2>
-              <button class="btn" onclick="syncRepliz()" style="background: #27ae60; margin: 0;">🔄 Sync Repliz Now</button>
-            </div>
             <div class="card">
-              <div style="display: flex; justify-content: space-between; align-items: center;"><div><h2 style="margin: 0;">🔍 Trending dari Repliz</h2></div><button class="btn" onclick="syncRepliz()" style="background: #27ae60; margin: 0; padding: 0.5rem 1rem;">🔄 Sync Repliz</button></div><div class="card"><h2>Tambah Research Manual</h2>
+              <h2>Tambah Research Manual</h2>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div class="form-group">
                   <label>Keyword</label>
@@ -1468,7 +1464,6 @@ app.get('/research', (req, res) => {
         const token = localStorage.getItem('auth_token');
         if (!token) window.location.href = '/login';
 
-        async function syncRepliz() { const btn = event.target; btn.disabled = true; btn.textContent = "⏳ Syncing..."; try { const res = await fetch("/api/repliz/sync", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token }, body: JSON.stringify({}) }); const data = await res.json(); if (res.ok) { alert("✅ " + data.message); loadResearch(); } else alert("Error: " + (data.error || "Sync failed")); } catch (err) { alert("Error: " + err.message); } finally { btn.disabled = false; btn.textContent = "🔄 Sync Repliz"; } }
         async function loadResearch() {
           const res = await fetch('/api/research', { headers: { 'Authorization': 'Bearer ' + token } });
           const { results } = await res.json();
@@ -1532,32 +1527,3 @@ app.use((err, req, res, next) => {
     console.log(`✓ ALEX Phase 4 Full running on http://localhost:${PORT}`);
   });
 })();
-
-// Auto-sync endpoint (added after research routes)
-app.post('/api/repliz/sync', async (req, res) => {
-  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
-  try {
-    // Mock trending data (nanti ganti dengan real Repliz API)
-    const trendingData = [
-      { tiktok_url: 'https://tiktok.com/@ex1/v1', hook: 'Masalah umum...', body: 'Solusi kami', cta: 'Link di bio', style: 'Trending', funnel: 'TOFU', views: 500000, likes: 25000, comments: 3200 },
-      { tiktok_url: 'https://tiktok.com/@ex2/v2', hook: 'Jangan ketinggalan!', body: 'Promo terbatas', cta: 'Pesan sekarang', style: 'Promo', funnel: 'BOFU', views: 350000, likes: 18000, comments: 2100 }
-    ];
-    
-    let synced = 0;
-    for (const trend of trendingData) {
-      const existing = await dbOne('SELECT id FROM research_results WHERE user_id = ? AND tiktok_url = ?', [req.user.id, trend.tiktok_url]);
-      if (!existing) {
-        const id = uuid();
-        await dbRun(
-          `INSERT INTO research_results (id, user_id, keyword, source, tiktok_url, hook, body, cta, style, funnel, views, likes, comments, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`,
-          [id, req.user.id, 'auto-sync', 'repliz', trend.tiktok_url, trend.hook, trend.body, trend.cta, trend.style, trend.funnel, trend.views, trend.likes, trend.comments]
-        );
-        synced++;
-      }
-    }
-    res.json({ synced, message: `${synced} trending videos synced from Repliz`, data: trendingData });
-  } catch (err) {
-    console.error('Sync error:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
