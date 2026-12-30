@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "skills": {
+    "local-skill-25718cb1-83dd-48a9-9526-d6f02a9ddc49": {
+      "skillId": "local-skill-25718cb1-83dd-48a9-9526-d6f02a9ddc49",
+      "versionId": "1",
+      "slug": "update-dashboard-sidebar-links-every-phase",
+      "name": "Update dashboard sidebar links every phase",
+      "version": 1,
+      "bundleSha256": "c3d21bae6e4bd0d413b8a58e514f2343fc152cf1a157b852313e316df685b7bf",
+      "receiptId": "d39beb59-6ebe-432e-ba3d-ac549119d36c",
+      "files": {
+        "SKILL.md": "7ceafd60c951ee677f8dc37c5e3f43392bbfa750b13e8d6b529d0faea11c3e46"
+      },
+      "description": "Update dashboard sidebar with working href links to new pages each phase. Test in incognito mode after server restart to verify navigation bypasses browser cache and resolves to correct routes, not hash fragments."
+    },
+    "local-skill-8ba3c899-88a5-4b40-8038-735c6df13c7b": {
+      "skillId": "local-skill-8ba3c899-88a5-4b40-8038-735c6df13c7b",
+      "versionId": "1",
+      "slug": "ai-generate-with-context-bank",
+      "name": "AI Generate with context bank",
+      "version": 1,
+      "bundleSha256": "383837f2b29e5fd64cee0e6848a53d58b1f0c53e2a994fcb09de62d1dac566bb",
+      "receiptId": "659594e2-ef02-4394-9ae0-1a377a34fa52",
+      "files": {
+        "SKILL.md": "0fcd61fea56d593b912dd17d8bf30d06de5e845c9ed979acc3a42ae2a7cb9974"
+      },
+      "description": "Generate script dengan AI context dari bank konten winning dan riset TikTok. AI menghasilkan rekomendasi Pesan + CEP + Script berdasarkan video yang sudah convert, bukan asal-asalan. Output di-inject gaya bahasa human (dari bank) agar tidak robotic. User edit setelah untuk final polish."
+    }
+  }
+}
